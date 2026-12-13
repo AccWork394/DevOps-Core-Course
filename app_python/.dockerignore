@@ -1,0 +1,32 @@
+# Version control
+.git
+.gitignore
+
+# Python virtual environments & cache
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Tests & docs (not needed in production image)
+tests/
+docs/
+*.md
+
+# Secrets & local environment files
+.env
+.env.*
+*.pem
+*.key
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
