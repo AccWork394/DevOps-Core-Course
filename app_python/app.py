@@ -2,7 +2,7 @@ import logging
 import os
 import platform
 import socket
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from flask import Flask, jsonify, request
 
@@ -19,11 +19,11 @@ SERVICE_NAME = "devops-info-service"
 SERVICE_VERSION = "1.0.0"
 SERVICE_DESCRIPTION = "DevOps Info Service reporting runtime and host metadata"
 FRAMEWORK = "Flask"
-START_TIME = datetime.now(timezone.utc)
+START_TIME = datetime.now(UTC)
 
 
 def get_uptime():
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     delta = now - START_TIME
     total_seconds = int(delta.total_seconds())
 
@@ -94,7 +94,7 @@ def index():
 
 @app.route("/health", methods=["GET"])
 def health():
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     uptime_seconds = int((now - START_TIME).total_seconds())
     return (
         jsonify(
