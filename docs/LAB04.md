@@ -6,7 +6,7 @@
 - **Cost Note:** `$0` (runs locally against Docker Desktop with no cloud billing).
 
 ## 2. Terraform Implementation
-- **Version & Layout:** Terraform `v1.17.3` (`required_version = ">= 1.15.0"`), with `terraform/main.tf`, `terraform/variables.tf`, `terraform/outputs.tf`, `terraform/.gitignore`, and committed `terraform/.terraform.lock.hcl`.
+- **Version & Layout:** Terraform `v1.17.3` (`required_version = ">= 1.15.0"`), with `terraform/main.tf`, `terraform/variables.tf`, `terraform/outputs.tf`, `terraform/.gitignore`, `terraform/.tflint.hcl`, and committed `terraform/.terraform.lock.hcl`.
 - **State Management (3 Sentences):** `terraform.tfstate` maps logical HCL resources to real external IDs and attributes, and can contain sensitive tokens or internal identifiers that must never be committed to Git. Local state without locking fails when two engineers run concurrent applies because simultaneous writes can corrupt JSON state and cause conflicting infrastructure mutations. `.terraform.lock.hcl` records exact provider versions and cryptographic checksums so `terraform init` resolves consistent provider builds across machines, whereas `terraform.tfstate` tracks live instance state and is excluded from version control.
 
 ### Sanitized `terraform plan` & `apply` Summary
