@@ -10,7 +10,7 @@
 - **State Management (3 Sentences):** `terraform.tfstate` maps logical HCL resources to real external IDs and attributes, and can contain sensitive tokens or internal identifiers that must never be committed to Git. Local state without locking fails when two engineers run concurrent applies because simultaneous writes can corrupt JSON state and cause conflicting infrastructure mutations. `.terraform.lock.hcl` records exact provider versions and cryptographic checksums so `terraform init` resolves consistent provider builds across machines, whereas `terraform.tfstate` tracks live instance state and is excluded from version control.
 
 ### Sanitized `terraform plan` & `apply` Summary
-```text
+
 Plan: 2 to add, 0 to change, 0 to destroy.
 ...
 Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
@@ -20,18 +20,18 @@ Outputs:
 public_ip = "172.17.0.2"
 ssh_command = "docker exec -it lab4-web sh"
 terraform state list
-Plaintext
+
 docker_container.web
 docker_image.lab4_base
 First-Boot Log & Hostname Proof (docker exec stand-in)
-Plaintext
+
 hello from a135e56095a8
 a135e56095a8
 3. Pulumi Implementation
 Language & Version: Python (3.12) with Pulumi CLI v3.280.0, pulumi SDK 3.280.0, and pulumi-docker 4.11.2 (pulumi/__main__.py, pulumi/Pulumi.yaml, pulumi/requirements.txt, pulumi/.gitignore), using local backend (pulumi login --local) and stack dev.
 
 pulumi preview & pulumi up Summary
-Plaintext
+
 Previewing update (dev):
      Type                         Name             Plan
  +   pulumi:pulumi:Stack          lab04-dev        create
@@ -54,7 +54,7 @@ Outputs:
 Resources:
     + 3 created
 First-Boot Log & Hostname Proof (lab4-web-pulumi)
-Plaintext
+
 hello from 57d9cac99f7a
 57d9cac99f7a
 4. Terraform vs. Pulumi
@@ -72,7 +72,7 @@ When to Pick Each: Pick Terraform for standard declarative infrastructure teams 
 Path Selected: Path A — destroyed the Terraform-managed container (lab4-web) and image (docker_image.lab4_base) first, then provisioned and kept the Pulumi-managed container (lab4-web-pulumi, 172.17.0.2) as the single active container for Lab 5 (using docker exec / community.docker.docker connection in Lab 5 since there is no sshd daemon inside the container).
 
 terraform destroy Proof
-Plaintext
+
 docker_container.web: Destroying... [id=a135e56095a8b6a29ae86a577686e1e3e1972bbdb87ba6db2c4c13d65ed57c02]
 docker_container.web: Destruction complete after 1s
 docker_image.lab4_base: Destroying... [id=sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391ubuntu:24.04]
